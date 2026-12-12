@@ -32,7 +32,9 @@ jobs:
 
       - name: Extract project archive
         run: unzip -q GameDubRU_Android_v0.1_source.zip -d source
-
+      - name: Fix ONNX Runtime package
+        run: |
+          sed -i 's/com\.microsoft\.onnxruntime/ai.onnxruntime/g' source/GameDubRU_Android/app/src/main/java/ru/gamedubru/MainActivity.kt
       - name: Build APK
         working-directory: source/GameDubRU_Android
         run: gradle assembleDebug
