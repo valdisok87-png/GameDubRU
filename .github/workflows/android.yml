@@ -24,11 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 35
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project archive
         run: unzip -q GameDubRU_Android_v0.1_source.zip -d source
@@ -42,4 +42,3 @@ jobs:
         with:
           name: GameDubRU-debug-apk
           path: source/GameDubRU_Android/app/build/outputs/apk/debug/app-debug.apk
-          
